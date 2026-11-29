@@ -43,8 +43,10 @@ Feature, setting and keybind ids (`key.aio.whispers_tracker.reset`, `/aio whispe
 5. ktlint official style, 4 spaces, 140 columns, no wildcard imports, no `!!` outside tests, explicit visibility.
 
 ## Build
-After any AIO change, publish AIO first (`./gradlew publishToMavenLocal` in `../AIO`), then here:
+Publish in this order: AIO (`./gradlew publishToMavenLocal` in `../AIO`), SkyBlock Core (`./gradlew publishToMavenLocal`
+in `../AIO-Skyblock-Core`), then build this mod (again after any AIO or Core change):
 ```
 export JAVA_HOME=/opt/jdk25 PATH=/opt/jdk25/bin:$PATH && ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.parallel=false -Dorg.gradle.internal.repository.max.tentatives=12 -Dorg.gradle.internal.repository.initial.backoff=3000 -Porg.gradle.java.installations.paths=/opt/jdk25 --continue ktlintCheck build
 ```
-Only one Gradle build at a time on the shared machine. This mod does not publish. Agent roles: `.claude/agents/`; tooling: `docs/DEV.md`.
+Only one Gradle build at a time on the shared machine. This mod does not publish. In game it needs the `aio`,
+`aio_skyblock` and this mod's jar. Agent roles: `.claude/agents/`; tooling: `docs/DEV.md`.

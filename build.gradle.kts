@@ -18,7 +18,8 @@ val githubActor: String? = providers.environmentVariable("GITHUB_ACTOR").orNull?
 val githubToken: String? = providers.environmentVariable("GITHUB_TOKEN").orNull?.takeIf { it.isNotBlank() }
 
 repositories {
-    // AIO built locally with `./gradlew publishToMavenLocal` in the sibling ../AIO checkout (README.md).
+    // AIO and SkyBlock Core built locally with `./gradlew publishToMavenLocal` in the sibling ../AIO and
+    // ../AIO-Skyblock-Core checkouts (README.md).
     mavenLocal {
         content { includeGroup("dev.haktryx") }
     }
@@ -42,6 +43,14 @@ repositories {
             }
             content { includeGroup("dev.haktryx") }
         }
+        maven("https://maven.pkg.github.com/HaKtrYx/AIO-Skyblock-Core") {
+            name = "GitHubPackagesAioSkyblock"
+            credentials {
+                username = githubActor
+                password = githubToken
+            }
+            content { includeGroup("dev.haktryx") }
+        }
     }
     // DevAuth: real Microsoft login in the dev client (runClient only, never shipped).
     exclusiveContent {
@@ -59,9 +68,10 @@ dependencies {
     implementation(libs.fabric.api)
     implementation(libs.fabric.language.kotlin)
 
-    // The AIO base mod (still holds SkyBlock Core until task 070b2). Not jar-in-jar: the owner installs the aio jar next to this one.
-    // Cascade and Parallax come with it (AIO exposes them as `api` and bundles them in its jar).
+    // The AIO base mod and SkyBlock Core. Not jar-in-jar: the owner installs the aio and aio_skyblock jars next to this one.
+    // Cascade and Parallax come with aio (AIO exposes them as `api` and bundles them in its jar).
     implementation(libs.aio)
+    implementation(libs.aioSkyblock)
 
     // Dev-only: not in the built jar.
     localRuntime(libs.devauth)
@@ -70,7 +80,7 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
-    // AIO's shared test helpers (TextFixture and the captures), published with the aio publication.
+    // AIO's shared test helpers (TextFixture), published with the aio publication.
     testImplementation(testFixtures(libs.aio))
 }
 

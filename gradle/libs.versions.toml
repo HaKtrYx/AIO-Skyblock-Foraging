@@ -1,6 +1,8 @@
 [versions]
 # The AIO base jar this add-on builds against (mavenLocal or GitHub Packages, see README.md).
 aio = "0.1.0+26.3"
+# SkyBlock Core (HaKtrYx/AIO-Skyblock-Core), from the same places as aio.
+aioSkyblock = "0.1.0+26.3"
 minecraft = "26.3"
 fabric-api = "0.160.4+26.3"
 fabric-loader = "0.19.3"
@@ -14,6 +16,7 @@ devauth = "1.2.2"
 
 [libraries]
 aio = { module = "dev.haktryx:aio", version.ref = "aio" }
+aioSkyblock = { module = "dev.haktryx:aio_skyblock", version.ref = "aioSkyblock" }
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
