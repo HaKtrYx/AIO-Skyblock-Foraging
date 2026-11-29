@@ -23,6 +23,9 @@ import dev.haktryx.aio.skyblock.currency.CurrencyTracker
 public object WhispersTracker : Feature {
     private val FORAGING_ISLANDS: Set<Island> = setOf(Island.GALATEA, Island.THE_PARK)
 
+    // Default HUD row: under the Powder /h default (top left, y 200), clear of its four lines plus uptime.
+    private const val DEFAULT_Y = 270f
+
     override val id: String = "whispers_tracker"
     override val name: String = "Whispers /h"
     override val category: Category get() = ForagingAddon.category
@@ -34,8 +37,7 @@ public object WhispersTracker : Feature {
         CurrencyTracker(
             feature = this,
             group = CurrencyGroup.WHISPERS,
-            // Under the Powder /h default (TOP_LEFT 4, 200), clear of its four lines plus uptime.
-            defaultPosition = HudPosition(HudAnchor.TOP_LEFT, 4f, 270f, 1f),
+            defaultPosition = HudPosition(HudAnchor.TOP_LEFT, 4f, DEFAULT_Y, 1f),
             withHideZero = false,
             everywhereDescription = "Off: only on Galatea and The Park.",
             onHomeIsland = { SkyBlockState.island in FORAGING_ISLANDS },
@@ -43,8 +45,8 @@ public object WhispersTracker : Feature {
         )
 
     /**
-     * One-time flag: true once [migrateFromPowder] ran. Hidden from the GUI. Whispers used to be part of the Powder
-     * tracker (task 053), so a config from before the split must keep showing them.
+     * One-time flag: true once [migrateFromPowder] ran. Hidden from the GUI. Whispers were part of powder_tracker
+     * before the split, so a config from before it must keep showing them.
      */
     private val migrated: BooleanSetting =
         boolean("migrated_from_powder", "Migrated from Powder /h", "Internal one-time flag.", default = false).visibleIf { false }

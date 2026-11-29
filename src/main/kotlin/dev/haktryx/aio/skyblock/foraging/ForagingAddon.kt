@@ -4,7 +4,6 @@ import com.google.gson.JsonElement
 import dev.haktryx.aio.config.ConfigManager
 import dev.haktryx.aio.core.addon.AddonRegistry
 import dev.haktryx.aio.core.addon.AioAddon
-import dev.haktryx.aio.core.addon.HudOrder
 import dev.haktryx.aio.core.feature.Category
 import dev.haktryx.aio.core.feature.Feature
 import dev.haktryx.aio.core.feature.FeatureRegistry
@@ -14,6 +13,9 @@ import dev.haktryx.aio.skyblock.SkyBlockCoreAddon
 public object ForagingAddon : AioAddon {
     /** The Powder tracker's feature id; read by id so this add-on never imports Mining. */
     private const val POWDER_TRACKER_ID = "powder_tracker"
+
+    /** HUD draw order (AddonRegistry.hudAt), the pre-split value. */
+    private const val HUD_ORDER_WHISPERS = 180
 
     override val id: String = "aio_skyblock_foraging"
     override val requires: List<String> = listOf(SkyBlockCoreAddon.ID)
@@ -29,14 +31,14 @@ public object ForagingAddon : AioAddon {
     }
 
     override fun afterConfigLoad() {
-        // Once per config: Whispers were part of powder_tracker before task 058, keep them on for its users.
+        // Whispers were part of powder_tracker before the split. Once per config, keep them on for its users.
         val stored = ConfigManager.storedValue(POWDER_TRACKER_ID, Feature.ENABLED_SETTING_ID)
         val sectionStored = ConfigManager.hasStoredSection(POWDER_TRACKER_ID)
         powderEnabled(stored, FeatureRegistry[POWDER_TRACKER_ID] != null, sectionStored)?.let(WhispersTracker::migrateFromPowder)
     }
 
     override fun registerHud(registry: AddonRegistry) {
-        registry.hudAt(HudOrder.WHISPERS_TRACKER) { WhispersTracker.registerHud() }
+        registry.hudAt(HUD_ORDER_WHISPERS) { WhispersTracker.registerHud() }
     }
 
     /**

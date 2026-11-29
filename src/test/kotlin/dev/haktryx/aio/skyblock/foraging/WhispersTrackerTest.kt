@@ -10,7 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-/** The Whispers half of the Powder / Whispers split (task 058); the shared tracker is tested in `CurrencyTrackerGroupsTest`. */
+/** The Whispers half of the Powder / Whispers split; the shared tracker is tested in `CurrencyTrackerGroupsTest`. */
 class WhispersTrackerTest {
     @Test
     fun `the feature uses the whispers group`() {
