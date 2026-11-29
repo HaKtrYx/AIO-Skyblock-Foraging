@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "AIO add-on: the Foraging category with the Whispers tracker.",
+  "authors": [
+    "haktryx"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "aio": [
+      {
+        "value": "dev.haktryx.aio.skyblock.foraging.ForagingAddon",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}.x",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "aio": ">=0.1.0 <0.2.0"
+  }
+}

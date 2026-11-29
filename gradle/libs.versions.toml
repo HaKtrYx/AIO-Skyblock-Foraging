@@ -1,0 +1,31 @@
+[versions]
+# The AIO base jar this add-on builds against (mavenLocal or GitHub Packages, see README.md).
+aio = "0.1.0+26.3"
+minecraft = "26.3"
+fabric-api = "0.160.4+26.3"
+fabric-loader = "0.19.3"
+fabric-language-kotlin = "1.13.13+kotlin.2.4.10"
+kotlin = "2.4.10"
+loom = "1.17-SNAPSHOT"
+ktlint-plugin = "14.2.0"
+
+junit = "5.13.4"
+devauth = "1.2.2"
+
+[libraries]
+aio = { module = "dev.haktryx:aio", version.ref = "aio" }
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
+
+devauth = { module = "me.djtheredstoner:DevAuth-fabric", version.ref = "devauth" }
+
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }

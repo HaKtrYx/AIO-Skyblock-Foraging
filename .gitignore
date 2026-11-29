@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+out/
+.claude/worktrees/
+logs/
+dist/
