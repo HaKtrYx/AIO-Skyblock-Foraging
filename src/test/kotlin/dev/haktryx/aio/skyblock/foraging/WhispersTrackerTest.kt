@@ -15,7 +15,8 @@ class WhispersTrackerTest {
     @Test
     fun `the feature uses the whispers group`() {
         assertEquals(CurrencyGroup.WHISPERS, WhispersTracker.core.group)
-        assertEquals(listOf(TrackedCurrency.WHISPERS), WhispersTracker.core.currencies)
+        // CurrencyTracker.currencies is internal in AIO; this is its definition (TrackedCurrency.of(group)) through public API.
+        assertEquals(listOf(TrackedCurrency.WHISPERS), TrackedCurrency.entries.filter { it.group == WhispersTracker.core.group })
     }
 
     @Test
