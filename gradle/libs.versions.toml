@@ -1,8 +1,8 @@
 [versions]
 # The AIO base jar this add-on builds against (mavenLocal or GitHub Packages, see README.md).
-aio = "0.1.1+26.3"
+aio = "0.1.2+26.3"
 # SkyBlock Core (HaKtrYx/AIO-Skyblock-Core), from the same places as aio.
-aioSkyblock = "0.1.0+26.3"
+aioSkyblock = "0.1.1+26.3"
 minecraft = "26.3"
 fabric-api = "0.160.4+26.3"
 fabric-loader = "0.19.3"
